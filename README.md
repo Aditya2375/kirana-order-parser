@@ -41,11 +41,11 @@ The model is small on purpose: the target is a phone in a shop, inside the billi
 
 | what | number |
 | --- | --- |
-| held-out win rate vs base model (platform evaluation) | **0.865** |
+| held-out win rate vs base model (platform evaluation) | **0.851** |
 | regenerated rows holding valid JSON | 98.6% |
 | regenerated rows matching the gold label exactly | 38.6% |
-| training loss, first step to last | 0.332 -> 0.136 |
-| held-out eval loss, first checkpoint to last | 0.214 -> 0.141 |
+| training loss, first step to last | 2.063 -> 0.308 |
+| held-out eval loss, first checkpoint to last | 1.148 -> 0.320 |
 
 The win rate comes from the training platform, which scores the trained model against the base model on held-out rows and stops when it reaches the target (0.85). The dataset audit is the reason the training targets are the generated labels rather than the regenerated ones: regeneration kept the JSON shape and renamed products. Field-level exact match on the 200 held-out rows is reproducible with `check.py` but was not run for this release: the machine that assembled it has no GPU and 2 GB of RAM. See `results.md`.
 
