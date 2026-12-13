@@ -8,7 +8,7 @@ The training platform evaluates every iteration against the base model on held-o
 
 | measurement | value |
 | --- | --- |
-| win rate vs base model | 0.865 |
+| win rate vs base model (run on regenerated labels) | 0.865 |
 | target win rate | 0.85 |
 | iterations run | 1 of a maximum of 2 |
 
@@ -24,16 +24,18 @@ The training platform evaluates every iteration against the base model on held-o
 
 ## Dataset audit
 
-Every completion that Adaptive Data generated for the training set was scored against the gold label with `check.py`:
+Every completion that Adaptive Data generated for the training set was scored against the gold label with `check.py`. This is the check that decided which column is safe to train on.
 
-| metric | value |
+| regenerated rows vs gold | value |
 | --- | --- |
 | rows | 1,200 |
-| schema valid | 100% |
-| exact match (all fields) | 100% |
-| items accuracy | 100% |
-| payment accuracy | 100% |
-| delivery accuracy | 100% |
+| schema valid | 98.6% |
+| exact match (all fields) | 38.6% |
+| items | 44.0% |
+| payment | 98.0% |
+| delivery | 86.0% |
+
+Adaptive Data held the JSON shape but renamed products in more than half the rows, so the supervised targets used for training are the original verified labels, not the regenerated text. The platform's own evaluation of the adapted set scored it 7.0 -> 7.4 (grade B -> B, +5.7%).
 
 ## What is not measured
 
